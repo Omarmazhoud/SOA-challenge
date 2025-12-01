@@ -1,0 +1,29 @@
+<div class="container">
+    <h1>Daily Challenges</h1>
+
+    <div *ngIf="loading" class="loading">Loading...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <div class="grid" *ngIf="!loading && !error">
+        <div *ngFor="let challenge of challenges" class="card" [class.completed]="challenge.completed">
+            <div class="card-header">
+                <span class="category">{{ challenge.category }}</span>
+                <span class="date">{{ challenge.date }}</span>
+            </div>
+            <h3>{{ challenge.title }}</h3>
+            <p>{{ challenge.description }}</p>
+
+            <div class="actions">
+                <button *ngIf="!challenge.completed" (click)="markCompleted(challenge)" class="btn-complete">
+                    Complete
+                </button>
+                <span *ngIf="challenge.completed" class="badge-completed">Completed</span>
+                <button (click)="deleteChallenge(challenge.id)" class="btn-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="!loading && challenges.length === 0" class="empty">
+        No challenges found.
+    </div>
+</div>

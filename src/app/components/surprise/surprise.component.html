@@ -1,0 +1,45 @@
+<div class="container">
+    <div class="header">
+        <h1>Surprise Challenge</h1>
+        <p class="subtitle">Feeling adventurous? Try a random challenge!</p>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Finding a surprise for you...</p>
+    </div>
+
+    <div *ngIf="error" class="error-state">
+        <p>{{ error }}</p>
+        <button (click)="loadSurprise()" class="retry-btn">Try Again</button>
+    </div>
+
+    <div *ngIf="!loading && !error && data" class="content">
+        <!-- Joke Section -->
+        <div class="joke-card">
+            <div class="joke-icon">😄</div>
+            <p class="joke-text">{{ data.joke }}</p>
+        </div>
+
+        <!-- Challenge Section -->
+        <div class="challenge-card">
+            <div class="challenge-header">
+                <span class="category-badge" [style.background-color]="getCategoryColor(data.activity.category)">
+                    {{ data.activity.category }}
+                </span>
+                <button (click)="getAnother()" class="refresh-btn" title="Get another challenge">
+                    🔄 New Surprise
+                </button>
+            </div>
+
+            <h2>{{ data.activity.title }}</h2>
+            <p class="description">{{ data.activity.description }}</p>
+
+            <div class="actions">
+                <button (click)="acceptChallenge()" class="complete-btn">
+                    Accept Challenge
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
